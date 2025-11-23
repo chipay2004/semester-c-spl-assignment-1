@@ -58,7 +58,7 @@ public:
      * TODO: Implement move constructor
      * HINT: Transfer ownership without copying, leave other in valid state
      */
-    AudioTrack(AudioTrack&& other) noexcept;
+    AudioTrack(AudioTrack&& other) ;
 
     /**
      * TODO: Implement move assignment operator
