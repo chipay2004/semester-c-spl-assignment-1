@@ -42,6 +42,7 @@ void Playlist::add_track(AudioTrack* track) {
 void Playlist::remove_track(const std::string& title) {
     PlaylistNode* current = head;
     PlaylistNode* prev = nullptr;
+    
 
     // Find the track to remove
     while (current && current->track->get_title() != title) {

@@ -13,10 +13,10 @@ WAVTrack::WAVTrack(const std::string& title, const std::vector<std::string>& art
 void WAVTrack::load() {
     // TODO: Implement realistic WAV loading simulation
     // NOTE: Use exactly 2 spaces before the arrow (→) character
-    cout << "[WAVTrack::load] Loading WAV: " << title << " at " << sample_rate << "Hz/<bit_depth>bit (uncompressed)...";
+    cout << "[WAVTrack::load] Loading WAV: " << title << " at " << sample_rate << "Hz/<bit_depth>bit (uncompressed)..." << endl;
     long long size = duration_seconds * sample_rate * (bit_depth / 8) * 2;
-    cout << "  -> Estimated file size: " << size << " bytes";
-    cout << "  → Fast loading due to uncompressed format.";
+    cout << "  -> Estimated file size: " << size << " bytes" << endl;
+    cout << "  → Fast loading due to uncompressed format." << endl;
 }
 
 void WAVTrack::analyze_beatgrid() {
@@ -24,7 +24,7 @@ void WAVTrack::analyze_beatgrid() {
     // TODO: Implement WAV-specific beat detection analysis
 
     double beats = (duration_seconds / 60.0) * bpm;
-    cout << "  Estimated beats: " << beats << "  -> Compression precision factor: 1 (uncompressed audio)";
+    cout << "  Estimated beats: " << beats << "  -> Compression precision factor: 1 (uncompressed audio)" << endl;
 }
 
 double WAVTrack::get_quality_score() const {
@@ -38,6 +38,6 @@ double WAVTrack::get_quality_score() const {
 }
 
 PointerWrapper<AudioTrack> WAVTrack::clone() const {
-    // TODO: Implement the clone method
-    return PointerWrapper<AudioTrack>(nullptr); // Replace with your implementation
+    AudioTrack* audio_track = new WAVTrack(*this) ;
+    return PointerWrapper<AudioTrack>(audio_track); // Replace with your implementation
 }
