@@ -17,21 +17,34 @@ void MP3Track::load() {
               << "\" at " << bitrate << " kbps...\n";
     // TODO: Implement MP3 loading with format-specific operations
     // NOTE: Use exactly 2 spaces before the arrow (→) character
-    
+    if(has_id3_tags)
+        cout << "  -> Processing ID3 metadata (artist info, album art, etc.)...";
+    else
+        cout << "  -> No ID3 tags found"; 
+
+    cout << "  → Decoding MP3 frames...";
+    cout << "  → Load complete.";
 }
 
 void MP3Track::analyze_beatgrid() {
      std::cout << "[MP3Track::analyze_beatgrid] Analyzing beat grid for: \"" << title << "\"\n";
     // TODO: Implement MP3-specific beat detection analysis
     // NOTE: Use exactly 2 spaces before each arrow (→) character
-
+    double beats = (duration_seconds / 60.0) * bpm;
+    double precision_factor = bitrate / 320.0;
+    cout << "  Estimated beats: " << beats << "  -> Compression precision factor:  " << precision_factor;
 }
 
 double MP3Track::get_quality_score() const {
     // TODO: Implement comprehensive quality scoring
     // NOTE: This method does NOT print anything
-
-    return 0.0; // Replace with your implementation
+    double base_score = (((double)bitrate) / 320.0) * 100.0;
+    if(has_id3_tags) base_score += 5.0;
+    if(bitrate < 128) base_score -= 10.0;
+    if(base_score > 100.0) base_score = 100.0;
+    else if(base_score < 0.0) base_score = 0.0;
+    return base_score; // Replace with your implementation
+    
 }
 
 PointerWrapper<AudioTrack> MP3Track::clone() const {

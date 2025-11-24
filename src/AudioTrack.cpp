@@ -25,7 +25,9 @@ AudioTrack::AudioTrack(const std::string& title, const std::vector<std::string>&
         std::cout << artist << " ";
     }
     std::cout << std::endl;
+    
     #endif
+    
 }
 
 // ========== TODO: STUDENTS IMPLEMENT RULE OF 5 ==========
@@ -52,6 +54,7 @@ bpm(other.bpm), waveform_size(other.waveform_size)
         else
             cpy_waveform(other);
     }
+    
 
 }
 
@@ -81,6 +84,7 @@ bpm(other.bpm), waveform_size(other.waveform_size), waveform_data(other.waveform
     #ifdef DEBUG
     std::cout << "AudioTrack move constructor called for: " << other.title << std::endl;
     #endif 
+    
     other.waveform_data = nullptr;
 }
 
