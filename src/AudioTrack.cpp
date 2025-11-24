@@ -32,26 +32,33 @@ AudioTrack::AudioTrack(const std::string& title, const std::vector<std::string>&
 
 AudioTrack::~AudioTrack() {
     // TODO: Implement the destructor
-    
+    #ifdef DEBUG
+    std::cout << "AudioTrack destructor called for: " << title << std::endl;
+    #endif
     delete waveform_data;
+    waveform_data = nullptr; //for convenience
 }
 
 AudioTrack::AudioTrack(const AudioTrack& other) : title(other.title), artists(other.artists), duration_seconds(other.duration_seconds),
 bpm(other.bpm), waveform_size(other.waveform_size)  
-{
-    if (&other != this){
-        if(other.waveform_data == nullptr){
+{   
+    #ifdef DEBUG
+    std::cout << "AudioTrack copy constructor called for: " << other.title << std::endl;
+    #endif
+    if (&other != this)
+    {
+        if(other.waveform_data == nullptr)
             this->waveform_data = nullptr;
-        }
-        else{
-            this->waveform_data = new double(*(other.waveform_data));
-
-        }
+        else
+            cpy_waveform(other);
     }
 
 }
 
 AudioTrack& AudioTrack::operator=(const AudioTrack& other) {
+    #ifdef DEBUG
+    std::cout << "AudioTrack copy assignment called for: " << other.title << std::endl;
+    #endif
     if (&other != this){
         this->title = other.title;
         this->artists = other.artists;
@@ -63,7 +70,7 @@ AudioTrack& AudioTrack::operator=(const AudioTrack& other) {
             this->waveform_data = nullptr;
         }
         if (other.waveform_data != nullptr){
-            this->waveform_data = new double(*(other.waveform_data));
+            cpy_waveform(other);
         }
     }
     return *this;
@@ -71,12 +78,16 @@ AudioTrack& AudioTrack::operator=(const AudioTrack& other) {
 
 AudioTrack::AudioTrack(AudioTrack&& other) : title(other.title), artists(other.artists), duration_seconds(other.duration_seconds),
 bpm(other.bpm), waveform_size(other.waveform_size), waveform_data(other.waveform_data) {
-     
+    #ifdef DEBUG
+    std::cout << "AudioTrack move constructor called for: " << other.title << std::endl;
+    #endif 
     other.waveform_data = nullptr;
 }
 
 AudioTrack& AudioTrack::operator=(AudioTrack&& other) noexcept {
-    
+    #ifdef DEBUG
+    std::cout << "AudioTrack move assignment called for: " << other.title << std::endl;
+    #endif
     if(&other != this){
         title = other.title;
         artists = other.artists;
@@ -99,4 +110,11 @@ void AudioTrack::get_waveform_copy(double* buffer, size_t buffer_size) const {
     if (buffer && waveform_data && buffer_size <= waveform_size) {
         std::memcpy(buffer, waveform_data, buffer_size * sizeof(double));
     }
+}
+
+void AudioTrack::cpy_waveform(const AudioTrack& other)
+{
+    this->waveform_data = new double[other.waveform_size];
+    other.get_waveform_copy(this->waveform_data, other.waveform_size);
+
 }
