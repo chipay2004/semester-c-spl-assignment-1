@@ -172,9 +172,10 @@ void Playlist::copyPlaylistNodes(const Playlist& other)
         PlaylistNode* sourceNode = other.head;
         PlaylistNode* curr_tail = nullptr;
         while(sourceNode != nullptr)
-        {
-            AudioTrack* add_track = new AudioTrack(*(sourceNode->track));
-            PlaylistNode* new_node = new PlaylistNode(add_track);
+        {   
+            
+            PointerWrapper<AudioTrack> add_track = sourceNode->track->clone();
+            PlaylistNode* new_node = new PlaylistNode(add_track.operator->());
             //first insertion
             if(head == nullptr){
                 head = new_node;

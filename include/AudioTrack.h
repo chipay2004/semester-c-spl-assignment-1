@@ -4,6 +4,7 @@
 #include "PointerWrapper.h"
 #include <memory>
 #include <vector>
+using namespace std;
 /**
  * Base class for all audio track types in the DJ library system.
  * This class demonstrates virtual functions, Rule of 5, and dynamic memory management.

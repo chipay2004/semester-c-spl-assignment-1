@@ -4,7 +4,7 @@
 #include "AudioTrack.h"
 #include <string>
 #include <vector>
-
+using namespace std;
 /**
  * ⚠️  WARNING: THIS CLASS HAS INTENTIONAL MEMORY LEAKS! ⚠️
  * 
@@ -39,7 +39,10 @@ public:
      * Destructor
      */
     ~Playlist();
-
+    //Copy constructor
+    Playlist(const Playlist& other);
+    //Copy constructor assignment
+    Playlist& operator=(const Playlist& other);
     /**
      * Add a track to the playlist
      * @param track Pointer to AudioTrack to add
