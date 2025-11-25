@@ -39,5 +39,5 @@ double WAVTrack::get_quality_score() const {
 
 PointerWrapper<AudioTrack> WAVTrack::clone() const {
     AudioTrack* audio_track = new WAVTrack(*this) ;
-    return PointerWrapper<AudioTrack>(audio_track); // Replace with your implementation
+    return PointerWrapper<AudioTrack>(audio_track); 
 }

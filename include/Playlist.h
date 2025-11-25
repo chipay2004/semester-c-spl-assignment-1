@@ -86,6 +86,9 @@ public:
      */
     std::vector<AudioTrack*> getTracks() const;
 
+    private:
+        void deletePlaylistNodes();
+        void copyPlaylistNodes(const Playlist& other);
 };
 
 

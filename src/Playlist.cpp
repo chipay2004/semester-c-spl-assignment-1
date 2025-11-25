@@ -11,13 +11,7 @@ Playlist::Playlist(const std::string& name)
 Playlist::~Playlist() {
     
     std::cout << "Destroying playlist: " << playlist_name << std::endl;
-    PlaylistNode* curr = head;
-    while(curr != nullptr){
-        PlaylistNode* curr2 = curr->next;
-        delete curr->track;
-        delete curr;
-        curr = curr2;
-    }
+    deletePlaylistNodes();
     
 }
 
@@ -26,62 +20,21 @@ Playlist::Playlist(const Playlist& other) : playlist_name(other.playlist_name), 
     if (&other != this)
     {
         head = nullptr;
-        if(other.head != nullptr){
-            PlaylistNode* sourceNode = other.head;
-            PlaylistNode* curr_tail = nullptr;
-            while(sourceNode != nullptr){
-                AudioTrack* add_track = new AudioTrack(*(sourceNode->track));
-                PlaylistNode* new_node = new PlaylistNode(add_track);
-                //first insertion
-                if(head == nullptr){
-                    head = new_node;
-                    curr_tail = new_node;
-                }
-                //insertions after
-                else{
-                    curr_tail->next = new_node;
-                    curr_tail = new_node;
-                }
-                sourceNode = sourceNode->next;
-            }
-        }
+        if (other.head != nullptr)
+            copyPlaylistNodes(other);
     }
 }
 
-Playlist& Playlist::operator=(const Playlist& other) {
+Playlist& Playlist::operator=(const Playlist& other)  {
 
     if (&other != this){
         this->playlist_name = other.playlist_name;
         this->track_count = other.track_count;
 
-        PlaylistNode* curr = head;
-        while(curr != nullptr){
-            PlaylistNode* curr2 = curr->next;
-            delete curr->track;
-            delete curr;
-            curr = curr2;
-        }
-        this->head = nullptr;
+        deletePlaylistNodes();
         
-        if (other.head != nullptr){
-            PlaylistNode* sourceNode = other.head;
-            PlaylistNode* curr_tail = nullptr;
-            while(sourceNode != nullptr){
-                AudioTrack* add_track = new AudioTrack(*(sourceNode->track));
-                PlaylistNode* new_node = new PlaylistNode(add_track);
-                //first insertion
-                if(head == nullptr){
-                    head = new_node;
-                    curr_tail = new_node;
-                }
-                //insertions after
-                else{
-                    curr_tail->next = new_node;
-                    curr_tail = new_node;
-                }
-                sourceNode = sourceNode->next;
-            }
-        }
+        if (other.head != nullptr)
+            copyPlaylistNodes(other);
     }
     return *this;
 }
@@ -200,4 +153,40 @@ std::vector<AudioTrack*> Playlist::getTracks() const {
         current = current->next;
     }
     return tracks;
+}
+
+void Playlist::deletePlaylistNodes()
+{
+    PlaylistNode* curr = head;
+    while(curr != nullptr){
+        PlaylistNode* curr2 = curr->next;
+        delete curr->track;
+        delete curr;
+        curr = curr2;
+    }
+    head = nullptr;
+}
+
+void Playlist::copyPlaylistNodes(const Playlist& other)
+{
+        PlaylistNode* sourceNode = other.head;
+        PlaylistNode* curr_tail = nullptr;
+        while(sourceNode != nullptr)
+        {
+            AudioTrack* add_track = new AudioTrack(*(sourceNode->track));
+            PlaylistNode* new_node = new PlaylistNode(add_track);
+            //first insertion
+            if(head == nullptr){
+                head = new_node;
+                curr_tail = new_node;
+            }
+            //insertions after
+            else
+            {
+                curr_tail->next = new_node;
+                curr_tail = new_node;
+            }
+            sourceNode = sourceNode->next;
+        }
+
 }
