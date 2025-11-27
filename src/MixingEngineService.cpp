@@ -7,16 +7,23 @@
  * TODO: Implement MixingEngineService constructor
  */
 MixingEngineService::MixingEngineService()
-    : active_deck(0)
+    : active_deck(0), auto_sync(false), bpm_tolerance(0)
 {
-    // Your implementation here
+    decks[0] = nullptr, decks[1] = nullptr;
+    cout << "[MixingEngineService] Initialized with 2 empty decks." << endl;
 }
 
 /**
  * TODO: Implement MixingEngineService destructor
  */
-MixingEngineService::~MixingEngineService() {
-    // Your implementation here
+MixingEngineService::~MixingEngineService()
+{
+    cout << "MixingEngineService] Cleaning up decks...."  << endl;
+    for(int i = 0; i < 2; i++)
+    {
+        if(decks[i] != nullptr) delete decks[i];
+        decks[i] = nullptr;
+    }
 }
 
 
@@ -25,9 +32,12 @@ MixingEngineService::~MixingEngineService() {
  * @param track: Reference to the track to be loaded
  * @return: Index of the deck where track was loaded, or -1 on failure
  */
-int MixingEngineService::loadTrackToDeck(const AudioTrack& track) {
-    // Your implementation here
-    return -1; // Placeholder
+int MixingEngineService::loadTrackToDeck(const AudioTrack& track) 
+{
+    
+
+
+
 }
 
 /**

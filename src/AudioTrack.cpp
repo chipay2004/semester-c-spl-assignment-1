@@ -55,6 +55,7 @@ bpm(other.bpm), waveform_size(other.waveform_size)
             cpy_waveform(other);
     }
     
+    
 
 }
 
