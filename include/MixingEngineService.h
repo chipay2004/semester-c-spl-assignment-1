@@ -4,6 +4,8 @@
 #include "AudioTrack.h"
 #include <string>
 
+#define FAILED_TO_CLONE_TRACK -1
+
 // Service responsible for deck operations and track analysis
 // Phase 4 binding:
 // - Enforces instant transitions and deck alternation policy.
@@ -15,6 +17,7 @@ private:
     size_t active_deck;
     bool auto_sync;
     int bpm_tolerance;
+    int findTargetDeck();
 public:
     MixingEngineService();
     ~MixingEngineService();

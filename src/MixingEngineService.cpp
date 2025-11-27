@@ -34,11 +34,47 @@ MixingEngineService::~MixingEngineService()
  */
 int MixingEngineService::loadTrackToDeck(const AudioTrack& track) 
 {
+    cout << "\n=== Loading Track to Deck ==="  << endl;
+    PointerWrapper<AudioTrack> track_to_load = track.clone();
+    if(!track_to_load)
+    {
+        std::cerr << "[ERROR] Track: "<< track.get_title() <<" failed to clone" << endl;
+        return FAILED_TO_CLONE_TRACK;
+    }
+    int target_deck = findTargetDeck();
+    cout << "[Deck Switch] Target deck: " << target_deck << endl;
+
+    if(!decks[target_deck])
+    {
+        delete decks[target_deck];
+        decks[target_deck] = nullptr;
+    }
+    track_to_load->load();
+    track_to_load->analyze_beatgrid();
     
+    if(decks[active_deck] && auto_sync && !can_mix_tracks(std::move(track_to_load)))
+    {
+        sync_bpm(track.clone());
+    }
 
-
-
+    decks[target_deck] = track.clone().release();
+    cout << "[Load Complete] ’"<< track.get_title()<<"’ is now loaded on deck "<< target_deck << endl;
+    if(decks[active_deck])
+    {
+        cout << "[Unload] Unloading previous deck " << active_deck << "(" << decks[active_deck]->get_title() << ")" << endl;
+        delete decks[active_deck];
+        decks[active_deck] = nullptr;
+    }
+    active_deck = target_deck;
+    cout << "[Active Deck] Switched to deck " << target_deck << endl;
+    return target_deck;
 }
+
+int MixingEngineService::findTargetDeck()
+{
+    return (1 - active_deck);
+}
+
 
 /**
  * @brief Display current deck status

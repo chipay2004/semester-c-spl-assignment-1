@@ -65,10 +65,9 @@ public:
      * HINT: How should ownership transfer from one wrapper to another?
      * What should happen to the source wrapper after the move?
      */
-    PointerWrapper(PointerWrapper&& other) noexcept 
+    PointerWrapper(PointerWrapper&& other) noexcept :ptr(other.ptr)
     {
 
-        this->ptr = other.ptr;
         other.ptr = nullptr;
         //now only @this is holding ptr
     }
