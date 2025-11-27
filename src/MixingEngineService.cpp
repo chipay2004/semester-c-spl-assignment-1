@@ -7,7 +7,7 @@
  * TODO: Implement MixingEngineService constructor
  */
 MixingEngineService::MixingEngineService()
-    : active_deck(0), auto_sync(false), bpm_tolerance(0)
+    : decks(), active_deck(1), auto_sync(false), bpm_tolerance(0)
 {
     decks[0] = nullptr, decks[1] = nullptr;
     cout << "[MixingEngineService] Initialized with 2 empty decks." << endl;
@@ -99,15 +99,19 @@ void MixingEngineService::displayDeckStatus() const {
  * @param track: Track to check for mixing compatibility
  * @return: true if BPM difference <= tolerance, false otherwise
  */
-bool MixingEngineService::can_mix_tracks(const PointerWrapper<AudioTrack>& track) const {
-    // Your implementation here
-    return false; // Placeholder
+bool MixingEngineService::can_mix_tracks(const PointerWrapper<AudioTrack>& track) const
+{   if(!decks[active_deck] || !track) return false;
+    return std::abs(track->get_bpm() - decks[active_deck]->get_bpm()) <= bpm_tolerance ? true : false;
 }
 
 /**
  * TODO: Implement sync_bpm method
  * @param track: Track to synchronize with active deck
  */
-void MixingEngineService::sync_bpm(const PointerWrapper<AudioTrack>& track) const {
-    // Your implementation here
+void MixingEngineService::sync_bpm(const PointerWrapper<AudioTrack>& track) const 
+{
+    if(!decks[active_deck] || !track) return;
+    int original = track->get_bpm();
+    track->set_bpm((original + decks[active_deck]->get_bpm()) / 2);  
+    cout << "[Sync BPM] Syncing BPM from " << original << " to " << track->get_bpm() << endl;
 }

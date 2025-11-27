@@ -1,6 +1,9 @@
 #ifndef DJLIBRARYSERVICE_H
 #define DJLIBRARYSERVICE_H
 
+#define MP3 "MP3"
+#define WAV "WAV"
+
 #include "Playlist.h"
 #include "AudioTrack.h"
 #include "SessionFileParser.h"

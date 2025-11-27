@@ -52,6 +52,9 @@ private:
         size_t errors = 0;
     } stats;
 
+    void playAllMode(const std::map<std::string, std::vector<int>>& playlists);
+    void playInteractiveMode(const std::map<std::string, std::vector<int>>& playlist);
+    void eachPlaylist(const std::string& playlist);
 public:
     // ========== CONSTRUCTORS & DESTRUCTOR ==========
 

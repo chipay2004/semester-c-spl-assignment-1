@@ -110,7 +110,8 @@ public:
     int get_bpm() const { return bpm; }
     int get_duration() const { return duration_seconds; }
     std::vector<std::string> get_artists() const { return artists; }
-
+    // ========== SETTERS FUNCTIONS ==========
+    void set_bpm(int bpm) {this->bpm = bpm;}
     private:
         void cpy_waveform(const AudioTrack& other);
 
