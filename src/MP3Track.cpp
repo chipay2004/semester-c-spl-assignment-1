@@ -18,9 +18,9 @@ void MP3Track::load() {
     // TODO: Implement MP3 loading with format-specific operations
     // NOTE: Use exactly 2 spaces before the arrow (→) character
     if(has_id3_tags)
-        cout << "  -> Processing ID3 metadata (artist info, album art, etc.)..."<< endl;
+        cout << "  → Processing ID3 metadata (artist info, album art, etc.)..."<< endl;
     else
-        cout << "  -> No ID3 tags found"<< endl; 
+        cout << "  → No ID3 tags found"<< endl; 
 
     cout << "  → Decoding MP3 frames..." << endl;
     cout << "  → Load complete." << endl;
@@ -30,9 +30,9 @@ void MP3Track::analyze_beatgrid() {
      std::cout << "[MP3Track::analyze_beatgrid] Analyzing beat grid for: \"" << title << "\"\n";
     // TODO: Implement MP3-specific beat detection analysis
     // NOTE: Use exactly 2 spaces before each arrow (→) character
-    double beats = (duration_seconds / 60.0) * bpm;
+    int beats = (duration_seconds / 60.0) * bpm;
     double precision_factor = bitrate / 320.0;
-    cout << "  Estimated beats: " << beats << "  -> Compression precision factor:  " << precision_factor << endl;
+    cout << "  → Estimated beats: " << beats << "  → Compression precision factor: " << precision_factor << endl;
 }
 
 double MP3Track::get_quality_score() const {
@@ -49,7 +49,7 @@ double MP3Track::get_quality_score() const {
 
 PointerWrapper<AudioTrack> MP3Track::clone() const {
     // TODO: Implement polymorphic cloning
-    //AudioTrack* audio_track = new MP3Track(this); 
+     
     AudioTrack* audio_track = new MP3Track(*this) ;
     return PointerWrapper<AudioTrack>(audio_track); // Replace with your implementation
 }

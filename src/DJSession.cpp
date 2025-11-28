@@ -77,7 +77,7 @@ int DJSession::load_track_to_controller(const std::string& track_name)
     AudioTrack* track = library_service.findTrack(track_name);
     if(track == nullptr)
     {
-        cerr << '[ERROR] Track: "' << track_name << '" not found in library' << endl;
+        cerr << """[ERROR] Track: """ << track_name << """ not found in library""" << endl;
         stats.errors++;
         return 0;
     }
@@ -114,10 +114,11 @@ int DJSession::load_track_to_controller(const std::string& track_name)
 bool DJSession::load_track_to_mixer_deck(const std::string& track_title) 
 {
     std::cout << "[System] Delegating track transfer to MixingEngineService for: " << track_title << std::endl;
+    
     AudioTrack* track_to_load = controller_service.getTrackFromCache(track_title);
     if(track_to_load == nullptr)
     {
-        cerr << '[ERROR] Track: "' << track_title << '" not found in cache' << endl;
+        cerr << """[ERROR] Track: """ << track_title << """ not found in cache""" << endl;
         stats.errors++;
         return false;
     }
@@ -143,6 +144,7 @@ bool DJSession::load_track_to_mixer_deck(const std::string& track_title)
             return false;
         }
     }
+    
     return true;
 }
 
@@ -177,9 +179,9 @@ void DJSession::simulate_dj_performance() {
     
     if(play_all) playAllMode(session_config.playlists);
     else
-    {   std::string usersChoice = display_playlist_menu_from_config();
+    {   std::string usersChoice = " ";
         while(usersChoice != "")
-        {
+        {    usersChoice = display_playlist_menu_from_config();
             playInteractiveMode(session_config.playlists.find(usersChoice));
         }
     } 
@@ -195,14 +197,14 @@ void DJSession::playAllMode(const std::map<std::string, std::vector<int>>& playl
     
 }
 
-void DJSession::playInteractiveMode(const std::map<std::string, std::vector<int>>& playlist)
+void DJSession::playInteractiveMode(const std::map<std::string, std::vector<int>>::iterator& playlist)
 {
-    eachPlaylist(playlist.first);
+    eachPlaylist(playlist->first);
 }
 
 void DJSession::eachPlaylist(const std::string& playlist)
 {
-    bool res = load_playlist(playlist.first);
+    bool res = load_playlist(playlist);
     if(!res)
         cerr << "ERROR cannot load playlist in PLAY ALL MODE!" << endl;
     else
@@ -211,8 +213,9 @@ void DJSession::eachPlaylist(const std::string& playlist)
         {
             cout << "\n--- Processing: " << track_title << " ---" << endl;
             stats.tracks_processed++;
-            int controller_res = load_track_to_controller(track_title);
-        
+            load_track_to_controller(track_title);
+            controller_service.displayCacheStatus();
+            load_track_to_mixer_deck(track_title);
         }
         print_session_summary();
         stats = SessionStats();

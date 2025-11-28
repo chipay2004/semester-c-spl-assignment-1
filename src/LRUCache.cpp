@@ -20,7 +20,7 @@ AudioTrack* LRUCache::get(const std::string& track_id) {
 bool LRUCache::put(PointerWrapper<AudioTrack> track)
 {
     bool toRet = false;
-    if(track)
+    if(!track)
         return toRet;
     if(contains(track->get_title()))
     {

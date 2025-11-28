@@ -19,19 +19,19 @@ void DJLibraryService::buildLibrary(const std::vector<SessionConfig::TrackInfo>&
     {
         if(curr_track.type == MP3)
         {
-            library.push_back(new MP3Track(curr_track.type, curr_track.artists, curr_track.duration_seconds
+            library.push_back(new MP3Track(curr_track.title, curr_track.artists, curr_track.duration_seconds
                 , curr_track.bpm, curr_track.extra_param1, curr_track.extra_param2));
-            cout << "MP3Track created: " << curr_track.extra_param1 << endl;
+            //cout << "MP3Track created: " << curr_track.extra_param1 << endl;
         }
         else
         {
-            library.push_back(new WAVTrack(curr_track.type, curr_track.artists, curr_track.duration_seconds
+            library.push_back(new WAVTrack(curr_track.title, curr_track.artists, curr_track.duration_seconds
                 , curr_track.bpm, curr_track.extra_param1, curr_track.extra_param2));
-            cout << "WAVTrack created: " << curr_track.extra_param1 <<"HZ/" <<  curr_track.extra_param2 << "bit" << endl;
+            //cout << "WAVTrack created: " << curr_track.extra_param1 <<"HZ/" <<  curr_track.extra_param2 << "bit" << endl;
         }
 
     }
-    cout << "Log summary: [INFO] Track library built: " << library_tracks.size() << " tracks loaded" << endl;
+    cout << "[INFO] Track library built: " << library_tracks.size() << " tracks loaded" << endl;
     
 }
 
@@ -83,7 +83,7 @@ void DJLibraryService::loadPlaylistFromIndices(const std::string& playlist_name,
     int counter = 0;
     for(const auto& curr_index : track_indices)
     {
-        if(curr_index >= 1 && curr_index <= library.size())
+        if(curr_index >= 1 && (curr_index) <= ((int)library.size()))
         {
             PointerWrapper<AudioTrack> track_to_add = library[curr_index - 1]->clone();
             if(!track_to_add) {cerr << "Error empty track!" << endl;}
@@ -93,7 +93,7 @@ void DJLibraryService::loadPlaylistFromIndices(const std::string& playlist_name,
                 track_to_add->load();
                 track_to_add->analyze_beatgrid();
                 playlist.add_track(track_to_add.release());
-                cout << "Added ’"<< trackName << "’ to playlist ’"<< playlist_name <<"’" << endl;
+                //cout << "Added ’"<< trackName << "’ to playlist ’"<< playlist_name <<"’" << endl;
                 counter++;
             }
         }
@@ -101,7 +101,7 @@ void DJLibraryService::loadPlaylistFromIndices(const std::string& playlist_name,
             cout << "[WARNING] Invalid track index: " << curr_index << endl;
 
     }
-    cout << "[INFO] Playlist loaded:"<< playlist_name << "("<<counter <<" tracks)" << endl;
+    cout << "[INFO] Playlist loaded: "<< playlist_name << " ("<<counter <<" tracks)" << endl;
     
 }
 /**

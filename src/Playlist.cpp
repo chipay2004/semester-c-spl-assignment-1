@@ -10,16 +10,15 @@ Playlist::Playlist(const std::string& name)
 // Students must fix this in Phase 1
 Playlist::~Playlist() {
     
-    std::cout << "Destroying playlist: " << playlist_name << std::endl;
+    //std::cout << "Destroying playlist: " << playlist_name << std::endl;
     deletePlaylistNodes();
     
 }
 
-Playlist::Playlist(const Playlist& other) : playlist_name(other.playlist_name), track_count(other.track_count)
+Playlist::Playlist(const Playlist& other) : head(nullptr), playlist_name(other.playlist_name), track_count(other.track_count)
 {   
     if (&other != this)
     {
-        head = nullptr;
         if (other.head != nullptr)
             copyPlaylistNodes(other);
     }

@@ -14,7 +14,7 @@ int DJControllerService::loadTrackToCache(AudioTrack& track)
     
     if(cache.contains(track.get_title())){cache.get(track.get_title()); return TRACK_FOUND_AND_REFRESHED;} 
     PointerWrapper<AudioTrack> audio_track = track.clone();
-    if(audio_track)
+    if(!audio_track)
     {
         std::cerr << "ERROR: Clone failed!"<< std::endl;
         return 0;
@@ -41,6 +41,7 @@ void DJControllerService::displayCacheStatus() const {
  */
 AudioTrack* DJControllerService::getTrackFromCache(const std::string& track_title) 
 {
+    
     return cache.get(track_title);
 
 }

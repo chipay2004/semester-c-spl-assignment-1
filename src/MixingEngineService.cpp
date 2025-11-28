@@ -18,7 +18,7 @@ MixingEngineService::MixingEngineService()
  */
 MixingEngineService::~MixingEngineService()
 {
-    cout << "MixingEngineService] Cleaning up decks...."  << endl;
+    cout << "[MixingEngineService] Cleaning up decks..."  << endl;
     for(int i = 0; i < 2; i++)
     {
         if(decks[i] != nullptr) delete decks[i];
@@ -58,10 +58,10 @@ int MixingEngineService::loadTrackToDeck(const AudioTrack& track)
     }
 
     decks[target_deck] = track.clone().release();
-    cout << "[Load Complete] ’"<< track.get_title()<<"’ is now loaded on deck "<< target_deck << endl;
+    cout << "[Load Complete] '"<< track.get_title()<<"' is now loaded on deck "<< target_deck << endl;
     if(decks[active_deck])
     {
-        cout << "[Unload] Unloading previous deck " << active_deck << "(" << decks[active_deck]->get_title() << ")" << endl;
+        cout << "[Unload] Unloading previous deck " << active_deck << " (" << decks[active_deck]->get_title() << ")" << endl;
         delete decks[active_deck];
         decks[active_deck] = nullptr;
     }

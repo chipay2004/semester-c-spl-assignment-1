@@ -5,8 +5,8 @@
 
 AudioTrack::AudioTrack(const std::string& title, const std::vector<std::string>& artists, 
                       int duration, int bpm, size_t waveform_samples)
-    : title(title), artists(artists), duration_seconds(duration), bpm(bpm), waveform_data(nullptr),
-      waveform_size(waveform_samples) {
+    : title(title), artists(artists), duration_seconds(duration), bpm(bpm),  waveform_data(nullptr), waveform_size(waveform_samples)
+       {
 
     // Allocate memory for waveform analysis
     waveform_data = new double[waveform_size];
@@ -37,12 +37,12 @@ AudioTrack::~AudioTrack() {
     #ifdef DEBUG
     std::cout << "AudioTrack destructor called for: " << title << std::endl;
     #endif
-    delete waveform_data;
+    delete[] waveform_data;
     waveform_data = nullptr; //for convenience
 }
 
 AudioTrack::AudioTrack(const AudioTrack& other) : title(other.title), artists(other.artists), duration_seconds(other.duration_seconds),
-bpm(other.bpm), waveform_size(other.waveform_size)  
+bpm(other.bpm), waveform_data(nullptr) , waveform_size(other.waveform_size)
 {   
     #ifdef DEBUG
     std::cout << "AudioTrack copy constructor called for: " << other.title << std::endl;
@@ -70,7 +70,7 @@ AudioTrack& AudioTrack::operator=(const AudioTrack& other) {
         this->bpm = other.bpm;
         this->waveform_size = other.waveform_size;
         if (this->waveform_data != nullptr){
-            delete this->waveform_data;
+            delete[] this->waveform_data;
             this->waveform_data = nullptr;
         }
         if (other.waveform_data != nullptr){
@@ -81,7 +81,7 @@ AudioTrack& AudioTrack::operator=(const AudioTrack& other) {
 }
 
 AudioTrack::AudioTrack(AudioTrack&& other) : title(other.title), artists(other.artists), duration_seconds(other.duration_seconds),
-bpm(other.bpm), waveform_size(other.waveform_size), waveform_data(other.waveform_data) {
+bpm(other.bpm), waveform_data(other.waveform_data), waveform_size(other.waveform_size) {
     #ifdef DEBUG
     std::cout << "AudioTrack move constructor called for: " << other.title << std::endl;
     #endif 
