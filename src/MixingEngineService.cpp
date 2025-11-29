@@ -44,7 +44,7 @@ int MixingEngineService::loadTrackToDeck(const AudioTrack& track)
     int target_deck = findTargetDeck();
     cout << "[Deck Switch] Target deck: " << target_deck << endl;
 
-    if(!decks[target_deck])
+    if(decks[target_deck])
     {
         delete decks[target_deck];
         decks[target_deck] = nullptr;
@@ -67,6 +67,7 @@ int MixingEngineService::loadTrackToDeck(const AudioTrack& track)
     }
     active_deck = target_deck;
     cout << "[Active Deck] Switched to deck " << target_deck << endl;
+    displayDeckStatus();
     return target_deck;
 }
 

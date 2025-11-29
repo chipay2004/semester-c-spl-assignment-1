@@ -216,6 +216,7 @@ void DJSession::eachPlaylist(const std::string& playlist)
             load_track_to_controller(track_title);
             controller_service.displayCacheStatus();
             load_track_to_mixer_deck(track_title);
+            
         }
         print_session_summary();
         stats = SessionStats();
