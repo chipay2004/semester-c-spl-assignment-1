@@ -219,7 +219,6 @@ void DJSession::eachPlaylist(const std::string& playlist)
             
         }
         print_session_summary();
-        stats = SessionStats();
     }
 }
 
