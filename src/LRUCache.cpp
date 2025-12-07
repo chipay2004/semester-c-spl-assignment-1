@@ -31,7 +31,7 @@ bool LRUCache::put(PointerWrapper<AudioTrack> track)
     if(emptySlot == max_size)
         toRet = evictLRU();
     
-    slots[emptySlot].store(std::move(track), access_counter); 
+    slots[emptySlot].store(std::move(track), ++access_counter); 
     return toRet; // Placeholder
 }
 
@@ -80,7 +80,7 @@ size_t LRUCache::findSlot(const std::string& track_id) const {
 size_t LRUCache::findLRUSlot() const
 {
     size_t minIndex = 0 ;
-    uint64_t min = 0;
+    uint64_t min = slots[0].getLastAccessTime();
     for(size_t currIndex = 0; currIndex < size(); currIndex++)
     {   
         if(slots[currIndex].isOccupied() && slots[currIndex].getLastAccessTime() < min)
