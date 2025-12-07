@@ -4,7 +4,7 @@
 #define TRACK_FOUND_AND_REFRESHED 1
 #define TRACK_INSERTED_NO_EVICTION 0
 #define TRACK_INSERTED_WITH_EVICTION -1
-
+#define TRACK_CLONING_FAILED 76
 
 #include "LRUCache.h"
 #include "CacheSlot.h"
