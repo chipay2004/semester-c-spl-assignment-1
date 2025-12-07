@@ -14,14 +14,16 @@ int DJControllerService::loadTrackToCache(AudioTrack& track)
     
     if(cache.contains(track.get_title())){cache.get(track.get_title()); return TRACK_FOUND_AND_REFRESHED;} 
     PointerWrapper<AudioTrack> audio_track = track.clone();
-    if(!audio_track)
+    AudioTrack* curr_track_ptr = audio_track.release();
+    if(!curr_track_ptr)
     {
         std::cerr << "ERROR: Clone failed!"<< std::endl;
-        return 0;
+        return TRACK_CLONING_FAILED;
     }
-    audio_track->load();
-    audio_track->analyze_beatgrid(); 
-    bool cache_res = cache.put(std::move(audio_track));
+    curr_track_ptr->load();
+    curr_track_ptr->analyze_beatgrid();
+    PointerWrapper<AudioTrack> reWrapped_track = curr_track_ptr.clone();
+    bool cache_res = cache.put(std::move(reWrapped_track));
     return cache_res ? (TRACK_INSERTED_WITH_EVICTION) : (TRACK_INSERTED_NO_EVICTION);
     
 }
