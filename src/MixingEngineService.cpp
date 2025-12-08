@@ -102,7 +102,7 @@ void MixingEngineService::displayDeckStatus() const {
  */
 bool MixingEngineService::can_mix_tracks(const PointerWrapper<AudioTrack>& track) const
 {   if(!decks[active_deck] || !track) return false;
-    return std::abs(track->get_bpm() - decks[active_deck]->get_bpm()) <= bpm_tolerance ? true : false;
+    return std::abs(track->get_bpm() - decks[active_deck]->get_bpm()) < bpm_tolerance ? true : false;
 }
 
 /**

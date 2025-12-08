@@ -100,7 +100,7 @@ AudioTrack& AudioTrack::operator=(AudioTrack&& other) noexcept {
         bpm = other.bpm;
         waveform_size = other.waveform_size;
         if (waveform_data != nullptr){
-            delete waveform_data;
+            delete[] waveform_data;
             waveform_data = nullptr;
         }
         if (other.waveform_data != nullptr){
