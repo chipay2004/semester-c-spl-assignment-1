@@ -51,7 +51,7 @@ int MixingEngineService::loadTrackToDeck(const AudioTrack& track)
     }
     track_to_load->load();
     track_to_load->analyze_beatgrid();
-    
+    //cout << "[Sync BPM] Cannot sync - one of the decks is empty."; 
     if(decks[active_deck] && auto_sync && !can_mix_tracks(std::move(track_to_load)))
     {
         sync_bpm(track.clone());
@@ -101,7 +101,7 @@ void MixingEngineService::displayDeckStatus() const {
  * @return: true if BPM difference <= tolerance, false otherwise
  */
 bool MixingEngineService::can_mix_tracks(const PointerWrapper<AudioTrack>& track) const
-{   if(!decks[active_deck] || !track){cout << "[Sync BPM] Cannot sync - one of the decks is empty."; return false;}
+{   if(!decks[active_deck] || !track){return false;}
     return std::abs(track->get_bpm() - decks[active_deck]->get_bpm()) <= bpm_tolerance ? true : false;
 }
 
@@ -111,7 +111,7 @@ bool MixingEngineService::can_mix_tracks(const PointerWrapper<AudioTrack>& track
  */
 void MixingEngineService::sync_bpm(const PointerWrapper<AudioTrack>& track) const 
 {
-    if(!decks[active_deck] || !track){cout << "[Sync BPM] Cannot sync - one of the decks is empty."; return;}
+    if(!decks[active_deck] || !track){return;}
     int original = track->get_bpm();
     track->set_bpm((original + decks[active_deck]->get_bpm()) / 2);  
     cout << "[Sync BPM] Syncing BPM from " << original << " to " << track->get_bpm() << endl;
