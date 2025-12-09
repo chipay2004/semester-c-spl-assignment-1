@@ -59,12 +59,12 @@ int MixingEngineService::loadTrackToDeck(const AudioTrack& track)
 
     decks[target_deck] = track.clone().release();
     cout << "[Load Complete] '"<< track.get_title()<<"' is now loaded on deck "<< target_deck << endl;
-    if(decks[active_deck])
-    {
-        cout << "[Unload] Unloading previous deck " << active_deck << " (" << decks[active_deck]->get_title() << ")" << endl;
-        delete decks[active_deck];
-        decks[active_deck] = nullptr;
-    }
+    // if(decks[active_deck])
+    // {
+    //     //cout << "[Unload] Unloading previous deck " << active_deck << " (" << decks[active_deck]->get_title() << ")" << endl;
+    //     delete decks[active_deck];
+    //     decks[active_deck] = nullptr;
+    // }
     active_deck = target_deck;
     cout << "[Active Deck] Switched to deck " << target_deck << endl;
     displayDeckStatus();
@@ -101,8 +101,8 @@ void MixingEngineService::displayDeckStatus() const {
  * @return: true if BPM difference <= tolerance, false otherwise
  */
 bool MixingEngineService::can_mix_tracks(const PointerWrapper<AudioTrack>& track) const
-{   if(!decks[active_deck] || !track) return false;
-    return std::abs(track->get_bpm() - decks[active_deck]->get_bpm()) < bpm_tolerance ? true : false;
+{   if(!decks[active_deck] || !track){cout << "[Sync BPM] Cannot sync - one of the decks is empty."; return false;}
+    return std::abs(track->get_bpm() - decks[active_deck]->get_bpm()) <= bpm_tolerance ? true : false;
 }
 
 /**
@@ -111,7 +111,7 @@ bool MixingEngineService::can_mix_tracks(const PointerWrapper<AudioTrack>& track
  */
 void MixingEngineService::sync_bpm(const PointerWrapper<AudioTrack>& track) const 
 {
-    if(!decks[active_deck] || !track) return;
+    if(!decks[active_deck] || !track){cout << "[Sync BPM] Cannot sync - one of the decks is empty."; return;}
     int original = track->get_bpm();
     track->set_bpm((original + decks[active_deck]->get_bpm()) / 2);  
     cout << "[Sync BPM] Syncing BPM from " << original << " to " << track->get_bpm() << endl;

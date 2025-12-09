@@ -163,8 +163,8 @@ void DJSession::simulate_dj_performance() {
     }
     
     // 2. Build track library from config
+    //
     library_service.buildLibrary(session_config.library_tracks);
-    
     // 3. Get available playlists from config
     if (session_config.playlists.empty()) {
         std::cerr << "[ERROR] No playlists found in configuration. Aborting session." << std::endl;
@@ -176,7 +176,7 @@ void DJSession::simulate_dj_performance() {
     std::cout << "Cache Capacity: " << session_config.controller_cache_size << " slots (LRU policy)" << std::endl;
     std::cout << "\n--- Processing Tracks ---" << std::endl;
     
-    //std::reverse(track_titles.begin(), track_titles.end());
+    
     if(play_all) playAllMode(session_config.playlists);
     else
     {   std::string usersChoice = " ";
@@ -209,6 +209,7 @@ void DJSession::eachPlaylist(const std::string& playlist)
         cerr << "ERROR cannot load playlist in PLAY ALL MODE!" << endl;
     else
     {
+        std::reverse(track_titles.begin(), track_titles.end());
         for(const auto& track_title: track_titles)
         {
             cout << "\n--- Processing: " << track_title << " ---" << endl;
@@ -228,7 +229,7 @@ void DJSession::eachPlaylist(const std::string& playlist)
  * @return: true if configuration loaded successfully; false on error
  */
 bool DJSession::load_configuration() {
-    const std::string config_path = "input_2/dj_config.txt";
+    const std::string config_path = "bin/dj_config.txt";
     
     std::cout << "Loading configuration from: " << config_path << std::endl;
     

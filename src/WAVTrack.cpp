@@ -23,7 +23,7 @@ void WAVTrack::analyze_beatgrid() {
     std::cout << "[WAVTrack::analyze_beatgrid] Analyzing beat grid for: \"" << title << "\"\n";
     // TODO: Implement WAV-specific beat detection analysis
 
-    double beats = (duration_seconds / 60.0) * bpm;
+    int beats = (duration_seconds / 60.0) * bpm;
     cout << "  → Estimated beats: " << beats << "  → Precision factor: 1 (uncompressed audio)" << endl;
 }
 
